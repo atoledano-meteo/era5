@@ -1,0 +1,22 @@
+# ERA5 Parallel Downloader - Python Requirements
+# ================================================
+# 
+# Install all dependencies:
+#   pip install -r requirements.txt
+#
+# Or with conda:
+#   conda install --file requirements.txt -c conda-forge
+#
+
+# Core dependencies (required)
+cdsapi>=0.7.0         # Climate Data Store API client
+pyyaml>=6.0           # YAML configuration file parsing
+
+# Optional but recommended
+tqdm>=4.65.0          # Progress bars for better UX
+colorlog>=6.7.0       # Colored logging output
+
+# For development/testing
+pytest>=7.4.0         # Unit testing
+black>=23.0.0         # Code formatting
+flake8>=6.0.0         # Code linting

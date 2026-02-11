@@ -1,0 +1,270 @@
+# ============================================================================
+# ERA5 Downloader Configuration File
+# ============================================================================
+# 
+# This configuration file controls all aspects of ERA5 data download.
+# Optimized for WRF/WPS preprocessing.
+#
+# Configuration sections:
+#   - temporal: Date ranges and time resolution
+#   - spatial: Geographic domain and vertical levels
+#   - variables: Atmospheric variables to download
+#   - output: File format and directory structure
+#   - download: Parallel processing settings
+#
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# TEMPORAL SETTINGS
+# ----------------------------------------------------------------------------
+temporal:
+  # Download period (YYYY-MM-DD format)
+  start_date: "2025-05-27"
+  end_date: "2025-05-29"
+  
+  # Times to download (hourly data)
+  # For complete hourly data, use all 24 hours
+  times:
+    - "00:00"
+    - "01:00"
+    - "02:00"
+    - "03:00"
+    - "04:00"
+    - "05:00"
+    - "06:00"
+    - "07:00"
+    - "08:00"
+    - "09:00"
+    - "10:00"
+    - "11:00"
+    - "12:00"
+    - "13:00"
+    - "14:00"
+    - "15:00"
+    - "16:00"
+    - "17:00"
+    - "18:00"
+    - "19:00"
+    - "20:00"
+    - "21:00"
+    - "22:00"
+    - "23:00"
+  
+  # Alternative: For 6-hourly data (faster downloads):
+  # times:
+  #   - "00:00"
+  #   - "06:00"
+  #   - "12:00"
+  #   - "18:00"
+
+
+# ----------------------------------------------------------------------------
+# SPATIAL SETTINGS
+# ----------------------------------------------------------------------------
+spatial:
+  # Geographic area: [North, West, South, East]
+  # Current: Western Europe & N. Africa (suitable for WRF Domain 1)
+  # Expanded from original Catalonia-only domain for better WRF boundary conditions
+  area: [60, -30, 20, 25]
+  
+  # Examples of other domains:
+  # Iberian Peninsula: [44, -10, 36, 4]
+  # Catalonia only: [43, 0, 40, 3.5]
+  # Mediterranean: [45, -5, 30, 40]
+  # Global: [90, -180, -90, 180]
+  
+  # Grid resolution (lat/lon in degrees)
+  # Options:
+  #   null or empty: Native ERA5 resolution (0.25°)
+  #   "0.5/0.5": Half degree (faster downloads, less detail)
+  #   "1.0/1.0": One degree (fastest, good for large domains)
+  grid: null  # Use native 0.25° resolution
+  
+  # Pressure levels (hPa)
+  # WRF standard levels optimized for meteorological applications
+  pressure_levels:
+    - "1"
+    - "2"
+    - "3"
+    - "5"
+    - "7"
+    - "10"
+    - "20"
+    - "30"
+    - "50"
+    - "70"
+    - "100"
+    - "125"
+    - "150"
+    - "175"
+    - "200"
+    - "225"
+    - "250"
+    - "300"
+    - "350"
+    - "400"
+    - "450"
+    - "500"
+    - "550"
+    - "600"
+    - "650"
+    - "700"
+    - "750"
+    - "775"
+    - "800"
+    - "825"
+    - "850"
+    - "875"
+    - "900"
+    - "925"
+    - "950"
+    - "975"
+    - "1000"
+  
+  # Alternative: Reduced levels for faster downloads
+  # pressure_levels:
+  #   - "100"
+  #   - "200"
+  #   - "300"
+  #   - "500"
+  #   - "700"
+  #   - "850"
+  #   - "925"
+  #   - "1000"
+
+
+# ----------------------------------------------------------------------------
+# VARIABLES
+# ----------------------------------------------------------------------------
+variables:
+  # Pressure level variables (3D atmospheric data)
+  pressure_levels:
+    - geopotential              # Geopotential height (m²/s²)
+    - relative_humidity         # Relative humidity (%)
+    - temperature               # Temperature (K)
+    - u_component_of_wind       # U wind component (m/s)
+    - v_component_of_wind       # V wind component (m/s)
+  
+  # Additional pressure level variables (uncomment if needed):
+  # - vertical_velocity         # Vertical velocity (Pa/s)
+  # - specific_humidity         # Specific humidity (kg/kg)
+  # - divergence                # Divergence (s⁻¹)
+  # - vorticity                 # Vorticity (s⁻¹)
+  
+  # Single level (surface) variables (2D data)
+  single_levels:
+    - 10m_u_component_of_wind   # 10m U wind (m/s)
+    - 10m_v_component_of_wind   # 10m V wind (m/s)
+    - 2m_dewpoint_temperature   # 2m dewpoint temp (K)
+    - 2m_temperature            # 2m temperature (K)
+    - land_sea_mask             # Land-sea mask (0-1)
+    - mean_sea_level_pressure   # MSL pressure (Pa)
+    - sea_ice_cover             # Sea ice cover (0-1)
+    - sea_surface_temperature   # SST (K)
+    - skin_temperature          # Skin temperature (K)
+    - snow_depth                # Snow depth (m)
+    - soil_temperature_level_1  # Soil temp layer 1 (K)
+    - soil_temperature_level_2  # Soil temp layer 2 (K)
+    - soil_temperature_level_3  # Soil temp layer 3 (K)
+    - soil_temperature_level_4  # Soil temp layer 4 (K)
+    - surface_pressure          # Surface pressure (Pa)
+    - volumetric_soil_water_layer_1  # Soil moisture L1 (m³/m³)
+    - volumetric_soil_water_layer_2  # Soil moisture L2 (m³/m³)
+    - volumetric_soil_water_layer_3  # Soil moisture L3 (m³/m³)
+    - volumetric_soil_water_layer_4  # Soil moisture L4 (m³/m³)
+  
+  # Additional surface variables (uncomment if needed):
+  # - total_precipitation       # Total precipitation (m)
+  # - convective_precipitation  # Convective precip (m)
+  # - surface_solar_radiation_downwards    # Solar radiation (J/m²)
+  # - surface_thermal_radiation_downwards  # Thermal radiation (J/m²)
+  # - total_cloud_cover         # Cloud cover (0-1)
+  # - low_cloud_cover           # Low cloud cover (0-1)
+  # - medium_cloud_cover        # Medium cloud cover (0-1)
+  # - high_cloud_cover          # High cloud cover (0-1)
+
+
+# ----------------------------------------------------------------------------
+# OUTPUT SETTINGS
+# ----------------------------------------------------------------------------
+output:
+  # Base output directory
+  # Will create subdirectories: pressure_levels/, single_levels/, logs/, temp/
+  base_dir: "/DATA/datasets/era5"
+  
+  # Output format
+  # Options: 'grib' (recommended for WRF), 'netcdf'
+  # GRIB is more compact and directly compatible with WPS ungrib
+  format: "grib"
+
+
+# ----------------------------------------------------------------------------
+# DOWNLOAD SETTINGS
+# ----------------------------------------------------------------------------
+download:
+  # Which data to download
+  # Options: ['pressure', 'surface'] or either one
+  levels:
+    - pressure  # 3D atmospheric data
+    - surface   # 2D surface data
+  
+  # Parallel processing settings
+  # Chunk size determines how data is split for parallel downloads
+  # Options: 'month', 'week', 'day'
+  # Recommendation:
+  #   - 'month': For long periods (>6 months), most efficient
+  #   - 'week': For medium periods (1-6 months), good balance
+  #   - 'day': For short periods (<1 month), fastest but more overhead
+  chunk_size: "month"
+  
+  # Maximum parallel workers
+  # Each worker downloads one chunk simultaneously
+  # Recommendations:
+  #   - Local machine: 2-4 workers (avoid overwhelming CDS API)
+  #   - HPC cluster: 4-8 workers (depends on cluster policy)
+  #   - Note: CDS has rate limits, more workers ≠ faster always
+  max_workers: 4
+  
+  # Skip existing files
+  # If true, won't re-download existing files (useful for resuming)
+  skip_existing: true
+
+
+# ============================================================================
+# USAGE EXAMPLES AND TIPS
+# ============================================================================
+#
+# Example 1: Full year download for WRF
+# --------------------------------------
+# temporal:
+#   start_date: "2025-01-01"
+#   end_date: "2025-12-31"
+# download:
+#   chunk_size: "month"
+#   max_workers: 6
+#
+# Example 2: High-resolution short period
+# ----------------------------------------
+# temporal:
+#   start_date: "2025-06-15"
+#   end_date: "2025-06-17"
+# spatial:
+#   area: [42, 0, 40, 3]  # Small domain
+#   grid: null  # Native 0.25° resolution
+# download:
+#   chunk_size: "day"
+#   max_workers: 3
+#
+# Example 3: Long-term climatology
+# ---------------------------------
+# temporal:
+#   start_date: "2000-01-01"
+#   end_date: "2020-12-31"
+#   times: ["00:00", "06:00", "12:00", "18:00"]  # 6-hourly
+# spatial:
+#   grid: "1.0/1.0"  # Coarser resolution for speed
+# download:
+#   chunk_size: "month"
+#   max_workers: 8
+#
+# ============================================================================

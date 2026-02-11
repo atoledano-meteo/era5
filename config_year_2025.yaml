@@ -1,0 +1,183 @@
+# ============================================================================
+# ERA5 Configuration - Full Year 2025 for WRF
+# ============================================================================
+#
+# Optimized configuration for downloading the complete year 2025
+# Suitable for annual WRF simulations with realistic performance
+#
+# Expected download size: ~50-60 GB (with 6-hourly data)
+# Expected download time: 10-15 hours (with 6 workers)
+#
+# ============================================================================
+
+temporal:
+  # Full year 2025
+  start_date: "2025-01-01"
+  end_date: "2025-12-31"
+  
+  # 6-hourly data (good balance between quality and download size)
+  # For full hourly data, uncomment the section below
+  times:
+    - "00:00"
+    - "06:00"
+    - "12:00"
+    - "18:00"
+  
+  # Uncomment for hourly data (will be ~4x larger and slower):
+  # times:
+  #   - "00:00"
+  #   - "01:00"
+  #   - "02:00"
+  #   - "03:00"
+  #   - "04:00"
+  #   - "05:00"
+  #   - "06:00"
+  #   - "07:00"
+  #   - "08:00"
+  #   - "09:00"
+  #   - "10:00"
+  #   - "11:00"
+  #   - "12:00"
+  #   - "13:00"
+  #   - "14:00"
+  #   - "15:00"
+  #   - "16:00"
+  #   - "17:00"
+  #   - "18:00"
+  #   - "19:00"
+  #   - "20:00"
+  #   - "21:00"
+  #   - "22:00"
+  #   - "23:00"
+
+
+spatial:
+  # Western Europe & N. Africa domain
+  # Suitable for WRF simulations over Iberian Peninsula
+  # Provides adequate boundary conditions
+  area: [60, -30, 20, 25]
+  
+  # Native 0.25° resolution (best quality)
+  grid: null
+  
+  # WRF Standard pressure levels
+  pressure_levels:
+    - "1"
+    - "2"
+    - "3"
+    - "5"
+    - "7"
+    - "10"
+    - "20"
+    - "30"
+    - "50"
+    - "70"
+    - "100"
+    - "125"
+    - "150"
+    - "175"
+    - "200"
+    - "225"
+    - "250"
+    - "300"
+    - "350"
+    - "400"
+    - "450"
+    - "500"
+    - "550"
+    - "600"
+    - "650"
+    - "700"
+    - "750"
+    - "775"
+    - "800"
+    - "825"
+    - "850"
+    - "875"
+    - "900"
+    - "925"
+    - "950"
+    - "975"
+    - "1000"
+
+
+variables:
+  # Essential WRF pressure level variables
+  pressure_levels:
+    - geopotential
+    - relative_humidity
+    - temperature
+    - u_component_of_wind
+    - v_component_of_wind
+  
+  # Essential WRF surface variables
+  single_levels:
+    - 10m_u_component_of_wind
+    - 10m_v_component_of_wind
+    - 2m_dewpoint_temperature
+    - 2m_temperature
+    - land_sea_mask
+    - mean_sea_level_pressure
+    - sea_ice_cover
+    - sea_surface_temperature
+    - skin_temperature
+    - snow_depth
+    - soil_temperature_level_1
+    - soil_temperature_level_2
+    - soil_temperature_level_3
+    - soil_temperature_level_4
+    - surface_pressure
+    - volumetric_soil_water_layer_1
+    - volumetric_soil_water_layer_2
+    - volumetric_soil_water_layer_3
+    - volumetric_soil_water_layer_4
+
+
+output:
+  base_dir: "/DATA/datasets/era5"
+  format: "grib"  # GRIB for direct WPS compatibility
+
+
+download:
+  levels:
+    - pressure
+    - surface
+  
+  # Monthly chunks are most efficient for full year
+  chunk_size: "month"
+  
+  # 6 workers optimal for year-long downloads
+  # Adjust based on your system and CDS load
+  max_workers: 6
+  
+  # Skip existing files (useful for resuming interrupted downloads)
+  skip_existing: true
+
+
+# ============================================================================
+# PERFORMANCE NOTES
+# ============================================================================
+#
+# With this configuration:
+#   - 12 monthly chunks will be downloaded in parallel (max 6 at a time)
+#   - Each month processes pressure and surface levels separately
+#   - Total: 24 download tasks
+#
+# Optimization tips:
+#   1. Run during off-peak hours (avoid 9am-5pm CET) for faster downloads
+#   2. Monitor with: tail -f /DATA/datasets/era5/logs/era5_download_*.log
+#   3. Check progress: ls -lh /DATA/datasets/era5/pressure_levels/
+#   4. For faster (lower resolution): set grid: "0.5/0.5"
+#   5. For smaller files: reduce pressure_levels list
+#
+# Disk space required:
+#   - With 6-hourly data: ~50-60 GB
+#   - With hourly data: ~180-220 GB
+#
+# Download time estimates:
+#   - Good conditions: 10-15 hours (6-hourly)
+#   - Peak hours: 20-30 hours (6-hourly)
+#   - With hourly: multiply by ~3-4x
+#
+# ============================================================================
+
